@@ -6,6 +6,9 @@ on:
       - completed
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   repo-sync:
     runs-on: ubuntu-latest
@@ -14,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
         with:
-          token: ${{ secrets.PAT }} #此处PAT需要申请，教程详见：README
+          token: ${{ secrets.PAT || github.token }} #优先用PAT，未配置时回退到仓库自带token
       - name: random cron
         run: |
           source cron_convert.sh
