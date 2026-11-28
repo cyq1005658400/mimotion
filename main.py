@@ -327,6 +327,12 @@ if __name__ == "__main__":
         print("未配置CONFIG或USER/PWD环境变量，无法执行。请在本地创建.env文件或配置环境变量。")
         exit(1)
 
+    # 环境变量优先：MIN_STEP / MAX_STEP 覆盖 CONFIG 中的同名配置
+    for env_key in ('MIN_STEP', 'MAX_STEP'):
+        env_value = os.environ.get(env_key)
+        if env_value:
+            config[env_key] = env_value
+
     # region 初始化参数
     # 创建推送配置对象
     push_config = push_util.PushConfig(
@@ -347,10 +353,6 @@ if __name__ == "__main__":
         print("未正确配置账号密码，无法执行")
         exit(1)
     min_step, max_step = get_min_max_by_time()
-    # 固定步数：设置环境变量 FIXED_STEP 后忽略时间系数，直接使用该值
-    fixed_step = os.environ.get('FIXED_STEP')
-    if fixed_step:
-        min_step = max_step = int(fixed_step)
     use_concurrent = config.get('USE_CONCURRENT')
     if use_concurrent is not None and use_concurrent == 'True':
         use_concurrent = True
