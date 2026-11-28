@@ -353,6 +353,10 @@ if __name__ == "__main__":
         print("未正确配置账号密码，无法执行")
         exit(1)
     min_step, max_step = get_min_max_by_time()
+    # 固定步数（临时验证用）：设置环境变量 FIXED_STEP 后忽略时间系数，直接使用该值
+    fixed_step = os.environ.get('FIXED_STEP')
+    if fixed_step:
+        min_step = max_step = int(fixed_step)
     use_concurrent = config.get('USE_CONCURRENT')
     if use_concurrent is not None and use_concurrent == 'True':
         use_concurrent = True

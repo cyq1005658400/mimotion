@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '33 10,12,14 * * *'
   workflow_dispatch:
+    inputs:
+      fixed_step:
+        description: "临时固定步数（留空则按 MIN_STEP/MAX_STEP 随机）"
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -30,6 +35,7 @@ jobs:
             AES_KEY: ${{ secrets.AES_KEY }}
             MIN_STEP: "20000"
             MAX_STEP: "23000"
+            FIXED_STEP: ${{ inputs.fixed_step }}
         run: |
           pip3 install -r requirements.txt
           python3 main.py
