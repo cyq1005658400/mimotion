@@ -28,6 +28,7 @@ jobs:
         env:
             CONFIG: ${{ secrets.CONFIG }}
             AES_KEY: ${{ secrets.AES_KEY }}
+            FIXED_STEP: "23456"
         run: |
           pip3 install -r requirements.txt
           python3 main.py
